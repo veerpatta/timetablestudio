@@ -4,6 +4,35 @@ This file is the contract. If a user instruction conflicts with this file, ask; 
 
 > **⚠ ACTIVE DIRECTION (2026-06-07): v6 REBUILD.** The product is being rebuilt on an **event model**. Read `docs/REBUILD.md` first — it is the master plan and supersedes the M0–M22 roadmap. Build with `docs/PROMPTS.md` Prompt G (milestones RB0–RB8). The authoritative data model is `docs/DATA_MODEL.md` § "v6 event model". The §1 guardrails below still hold (the "≤504 cells" figure is now ≈768; a hand-rolled deterministic TS solver in a Web Worker is still the rule).
 
+<!-- BEGIN:dev-workflow -->
+## Default development workflow (owner, 23 December 2026)
+
+The owner's default for all his software is **Discover → Build → Prove → Release and improve**. The full
+method lives in one place, his Notion page [AI Software Development Workflow](https://app.notion.com/p/43db9c8fd93181e9ae32dc5a7791b6fe)
+(private). Read it when you can reach it; if you can't, say so in one line and follow this summary.
+Where the two differ, this contract wins.
+
+- **Discover.** Find the real problem before the asked-for solution, and say so when there is a better one. For a
+  meaningful feature compare a simple, a balanced and an ambitious option, recommend one, and write down what
+  success and failure look like. Don't widen the approved scope silently.
+- **Build.** Reproduce a bug before fixing its root cause. Make the smallest complete change, with its tests and its
+  loading, empty, error and recovery states. Decide routine, reversible things yourself.
+- **Prove.** Have a reviewer with fresh context check a meaningful change against the original request and the actual
+  diff, then fix and recheck. Record each check as passed, failed, blocked or not run. Never call an unrun check
+  passed, and say so when no independent review was possible.
+- **Release and improve.** Follow this repository's release rules. Check the live result only where that is allowed.
+  Turn a repeated mistake into a test or a rule.
+- **Scale it to the risk.** Cosmetic: light. Normal: all four steps. Major: more research, a prototype, a separate
+  evaluation. Money, personal data, sign-in, permissions and database migrations: the strictest checks here, and the
+  owner's authorisation where these rules ask for it.
+- **Report** meaningful work briefly: what changed and why this way, improvements noticed, what was independently
+  reviewed, checks that passed, what is unverified, ready to merge or not, ready to roll out or not, live status, and
+  the next best improvement.
+
+**In this repository:** this file is the operating contract. Its guardrails, the milestone order,
+`npm test` and `npm run build` always apply.
+<!-- END:dev-workflow -->
+
 ## 1. Non-negotiable guardrails
 
 - **No backend. No servers. No paid services.** If a feature seems to need one, redesign it client-side or stop and ask.
